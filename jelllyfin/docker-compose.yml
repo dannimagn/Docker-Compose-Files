@@ -1,0 +1,23 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin
+    container_name: jellyfin
+    user: 1000:1000
+    network_mode: 'host'
+    volumes:
+      - /home/danni/jellyfin/config:/config
+      - /home/danni/jellyfin/cache:/cache
+      - type: bind
+        source: /home/danni/Homebase/media
+        target: /media
+      - type: bind
+        source: /home/danni/Homebase/BigDrive/media2
+        target: /media2
+      # Optional - extra fonts to be used during transcoding with subtitle burn-in
+    restart: 'unless-stopped'
+    # Optional - alternative address used for autodiscovery
+    environment:
+      - JELLYFIN_PublishedServerUrl=http://example.com
+    # Optional - may be necessary for docker healthcheck to pass if running in host network mode
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
